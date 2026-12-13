@@ -101,6 +101,7 @@ export default function Home() {
         </a>
         <nav className="flex gap-5 text-muted">
           <a href="#work" className="hover:text-ink">work</a>
+          <a href="#about" className="hidden hover:text-ink sm:inline">about</a>
           <a href="#prices" className="hover:text-ink">prices</a>
           <a href={`mailto:${EMAIL}`} className="text-ink u-link">email me</a>
         </nav>
@@ -262,15 +263,15 @@ export default function Home() {
               <Label n="05">Team project</Label>
               <h3 className="mt-2 font-serif text-2xl">Travely</h3>
               <p className="mt-2 leading-relaxed text-ink/80">
-                A trip booking site we built as a team of four at Pinecone Academy, with sign-in,
-                featured trips and custom trips. I led the team.
+                A group trip planner from Pinecone Academy, with sign-in, featured trips and custom
+                trips. I led a team of three on it.
               </p>
             </article>
           </div>
 
           <p className="mt-14 text-ink/80">
-            Also: Chronos (another team project) and a point-of-sale app for shop owners that
-            I&apos;m working on now. Everything else is on{" "}
+            Also: Chronos, an appointment booking app (the other Pinecone project I led), and a
+            point-of-sale app for shop owners that I&apos;m working on now. Everything else is on{" "}
             <a className="u-link" href={GITHUB} target="_blank" rel="noreferrer">
               my GitHub
             </a>
@@ -279,12 +280,36 @@ export default function Home() {
         </section>
 
         {/* about */}
-        <section className="mt-24 grid gap-8 border-t border-rule pt-14 sm:grid-cols-[200px_1fr]">
-          <h2 className="font-serif text-3xl">Off the clock</h2>
-          <p className="max-w-2xl text-lg leading-relaxed text-ink/80">
-            Riding my fixed gear around UB, building PCs, playing CS and Valorant, and reading a lot
-            of manga. I&apos;m also learning guitar.
-          </p>
+        <section id="about" className="mt-24 grid gap-10 border-t border-rule pt-14 lg:grid-cols-[260px_1fr]">
+          <h2 className="font-serif text-4xl">A bit more about me</h2>
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed text-ink/80">
+              I started with games and stayed for the code. I went through Pinecone Academy&apos;s
+              full-stack program in Ulaanbaatar, where I led a team of three across two projects,
+              from the database schema to the deploy. Since then I&apos;ve been shipping my own
+              things and building for local businesses.
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-ink/80">
+              Mongolian is my first language and my English is IELTS 8, so you won&apos;t need a
+              translator to work with me.
+            </p>
+            <dl className="mt-8 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-[120px_1fr]">
+              <dt className="font-mono text-xs uppercase tracking-[0.18em] text-muted sm:pt-0.5">Stack</dt>
+              <dd className="text-ink/80">Next.js, TypeScript, Prisma, PostgreSQL on Neon, Tailwind, Vercel</dd>
+              <dt className="font-mono text-xs uppercase tracking-[0.18em] text-muted sm:pt-0.5">Off the clock</dt>
+              <dd className="text-ink/80">
+                Riding my fixed gear around UB, building PCs, CS and Valorant, reading a lot of manga,
+                and learning guitar.
+              </dd>
+            </dl>
+            <p className="mt-8 text-ink/80">
+              The longer, nerdier version of me, game hours included, lives on{" "}
+              <a className="u-link" href="https://turuu-portfolio.vercel.app" target="_blank" rel="noreferrer">
+                my other site
+              </a>
+              .
+            </p>
+          </div>
         </section>
 
         {/* prices */}
