@@ -269,6 +269,35 @@ export default function Home() {
             </article>
           </div>
 
+          {/* Rota demo */}
+          <article className="mt-24 grid gap-8 lg:grid-cols-[300px_1fr]">
+            <div className="lg:order-1">
+              <Label n="06">Landing page demo</Label>
+              <h3 className="mt-3 font-serif text-3xl">Rota</h3>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                A made-up shift scheduling app for cafés, so you can see what a $350 launch page
+                from me looks like. Hero, features, pricing, FAQ and a waitlist form.
+              </p>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                It scores 99 to 100 on every Lighthouse check, on phones and desktop. The schedule
+                in the hero is plain HTML, not a picture, so it stays sharp and loads fast.
+              </p>
+              <p className="mt-4">
+                <a className="u-link" href="/demos/rota">
+                  Open the demo
+                </a>
+              </p>
+            </div>
+            <div className="lg:order-2">
+              <Shot
+                src="/work/rota.jpg"
+                alt="Rota, a concept landing page for a café shift scheduling app"
+                domain="turuu-dev.vercel.app/demos/rota"
+                href="/demos/rota"
+              />
+            </div>
+          </article>
+
           <p className="mt-14 text-ink/80">
             Also: Chronos, an appointment booking app (the other Pinecone project I led), and a
             point-of-sale app for shop owners that I&apos;m working on now. Everything else is on{" "}
