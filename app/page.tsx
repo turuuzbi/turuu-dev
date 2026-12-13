@@ -203,9 +203,9 @@ export default function Home() {
               </p>
               <p className="mt-4 leading-relaxed text-ink/80">
                 Drag the line to see the home page from May next to today&apos;s. The May one is the
-                old code from the repo, run again with today&apos;s series. Since then the
-                series art leads instead of plain text, most of the English labels are gone, and the
-                site changes its look with the seasons.
+                old code from the repo, run again with today&apos;s series. I redesigned it in June:
+                the series art leads instead of plain text, most of the English labels are gone, and
+                the site changes its look with the seasons.
               </p>
               <p className="mt-5 font-mono text-xs text-muted">
                 Next.js, Postgres + Prisma, Clerk, Cloudflare R2
