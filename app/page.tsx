@@ -1,5 +1,30 @@
 import Image from "next/image";
 import UbClock from "./UbClock";
+import DemoCarousel from "./DemoCarousel";
+
+const demos = [
+  {
+    slug: "rota",
+    name: "Rota",
+    what: "staff scheduling for cafés",
+    alt: "Rota, a concept landing page for a café shift scheduling app",
+    text: "Warm and friendly, for café owners who hate spreadsheets. The schedule in the hero is real HTML: press Approve and the shift swap happens. There's a price calculator too.",
+  },
+  {
+    slug: "pingwell",
+    name: "Pingwell",
+    what: "uptime monitoring",
+    alt: "Pingwell, a dark concept landing page for an uptime monitoring tool",
+    text: "Dark and technical, for developers. Type any web address into the hero to see a test check run from six regions, and switch the pricing between monthly and yearly.",
+  },
+  {
+    slug: "cuecard",
+    name: "Cuecard",
+    what: "IELTS speaking practice",
+    alt: "Cuecard, a concept landing page for an IELTS speaking practice app",
+    text: "Calm and editorial, for students. The cue card in the hero works: one minute to plan, two minutes to talk, then a new topic. I got band 8, so I know the test.",
+  },
+];
 
 const EMAIL = "turuuzbi@gmail.com";
 const GITHUB = "https://github.com/turuuzbi";
@@ -40,7 +65,7 @@ function Shot({
     <figure className="overflow-hidden rounded-md border border-ink/15 bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_12px_30px_-18px_rgba(40,30,10,0.35)]">
       <div className="flex items-center justify-between border-b border-ink/10 bg-paper-2/60 px-3 py-1.5 font-mono text-[11px] text-muted">
         <span>{domain}</span>
-        {href ? <span className="text-ink/60">open ↗</span> : null}
+        {href ? <span className="text-ink/80">open ↗</span> : null}
       </div>
       <Image
         src={src}
@@ -269,31 +294,36 @@ export default function Home() {
             </article>
           </div>
 
-          {/* Rota demo */}
-          <article className="mt-24 grid gap-8 lg:grid-cols-[300px_1fr]">
-            <div className="lg:order-1">
-              <Label n="06">Landing page demo</Label>
-              <h3 className="mt-3 font-serif text-3xl">Rota</h3>
+          {/* Landing page demos */}
+          <article className="mt-24">
+            <div className="max-w-2xl">
+              <Label n="06">Landing page demos</Label>
+              <h3 className="mt-3 font-serif text-3xl">Three made-up products, three landing pages</h3>
               <p className="mt-4 leading-relaxed text-ink/80">
-                A made-up shift scheduling app for cafés, so you can see what a $350 launch page
-                from me looks like. Hero, features, pricing, FAQ and a waitlist form.
-              </p>
-              <p className="mt-4 leading-relaxed text-ink/80">
-                It scores 99 to 100 on every Lighthouse check, on phones and desktop. The schedule
-                in the hero is plain HTML, not a picture, so it stays sharp and loads fast.
-              </p>
-              <p className="mt-4">
-                <a className="u-link" href="/demos/rota">
-                  Open the demo
-                </a>
+                None of these companies exist. I built them to show what a $350 launch page from me
+                looks like, each in a different style. Every one has something you can actually use
+                in the hero, and all three score 99 to 100 on Lighthouse.
               </p>
             </div>
-            <div className="lg:order-2">
-              <Shot
-                src="/work/rota.jpg"
-                alt="Rota, a concept landing page for a café shift scheduling app"
-                domain="turuu-dev.vercel.app/demos/rota"
-                href="/demos/rota"
+            <div className="mt-8">
+              <DemoCarousel
+                labels={["Rota", "Pingwell", "Cuecard"]}
+                slides={demos.map((d) => (
+                  <div key={d.slug}>
+                    <Shot src={`/work/${d.slug}.jpg`} alt={d.alt} domain={`turuu-dev.vercel.app/demos/${d.slug}`} href={`/demos/${d.slug}`} />
+                    <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-start">
+                      <div className="max-w-2xl">
+                        <h4 className="font-serif text-2xl">
+                          {d.name} <span className="font-sans text-base text-muted">· {d.what}</span>
+                        </h4>
+                        <p className="mt-2 leading-relaxed text-ink/80">{d.text}</p>
+                      </div>
+                      <a className="u-link whitespace-nowrap" href={`/demos/${d.slug}`}>
+                        Open {d.name}
+                      </a>
+                    </div>
+                  </div>
+                ))}
               />
             </div>
           </article>

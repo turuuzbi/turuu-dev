@@ -1,139 +1,17 @@
 import type { Metadata } from "next";
 import WaitlistForm from "./WaitlistForm";
+import RotaMock from "./RotaMock";
+import PriceCalc from "./PriceCalc";
 
 export const metadata: Metadata = {
   title: "Rota: staff schedules for cafés, done in 10 minutes",
   description:
     "Rota builds your café's weekly staff schedule from everyone's availability, handles shift swaps by phone, and shows the wage bill before you post. A concept demo by Turuu.",
+  openGraph: {
+    title: "Rota: next week's rota, done before your coffee gets cold",
+    description: "A concept landing page for a café staff scheduling app, designed and built by Turuu.",
+  },
 };
-
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-type Cell = { t: string; kind?: "open" | "close" | "mid" | "off" | "swap" };
-
-const team: { name: string; role: string; week: Cell[] }[] = [
-  {
-    name: "Sarah",
-    role: "Manager",
-    week: [
-      { t: "7–3", kind: "open" },
-      { t: "7–3", kind: "open" },
-      { t: "Off", kind: "off" },
-      { t: "7–3", kind: "open" },
-      { t: "7–3", kind: "open" },
-      { t: "8–4", kind: "mid" },
-      { t: "Off", kind: "off" },
-    ],
-  },
-  {
-    name: "Tom",
-    role: "Barista",
-    week: [
-      { t: "11–7", kind: "close" },
-      { t: "Off", kind: "off" },
-      { t: "7–3", kind: "open" },
-      { t: "11–7", kind: "close" },
-      { t: "Off", kind: "off" },
-      { t: "Swap?", kind: "swap" },
-      { t: "8–4", kind: "mid" },
-    ],
-  },
-  {
-    name: "Priya",
-    role: "Barista",
-    week: [
-      { t: "Off", kind: "off" },
-      { t: "11–7", kind: "close" },
-      { t: "11–7", kind: "close" },
-      { t: "Off", kind: "off" },
-      { t: "11–7", kind: "close" },
-      { t: "Off", kind: "off" },
-      { t: "11–7", kind: "close" },
-    ],
-  },
-  {
-    name: "Jake",
-    role: "Kitchen",
-    week: [
-      { t: "8–4", kind: "mid" },
-      { t: "8–4", kind: "mid" },
-      { t: "8–4", kind: "mid" },
-      { t: "Off", kind: "off" },
-      { t: "8–4", kind: "mid" },
-      { t: "11–7", kind: "close" },
-      { t: "Off", kind: "off" },
-    ],
-  },
-];
-
-const cellStyle: Record<NonNullable<Cell["kind"]>, string> = {
-  open: "bg-[#fde7b0] text-[#5a4210]",
-  mid: "bg-[#d9eadf] text-[#1f3d30]",
-  close: "bg-[#dbe3f5] text-[#25335a]",
-  off: "bg-transparent text-[#5f6661]",
-  swap: "bg-[#fbd9cc] text-[#8a2c12] ring-2 ring-[#e4572e] ring-offset-1",
-};
-
-function RotaMock() {
-  return (
-    <div className="relative min-w-0 pb-16 sm:pb-0">
-      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-30px_rgba(31,60,48,0.45)] ring-1 ring-black/10">
-        <div className="flex items-center justify-between border-b border-black/5 px-5 py-3.5">
-          <div>
-            <p className="text-sm font-semibold text-[#1b2620]">The Corner Café</p>
-            <p className="text-xs text-[#6b746e]">Week of 12 Jan</p>
-          </div>
-          <div className="text-right">
-            <p className="text-xs text-[#6b746e]">Wages this week</p>
-            <p className="text-sm font-semibold text-[#1f5c46]">$2,184 of $2,400</p>
-          </div>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-separate border-spacing-1.5 p-2.5 text-center text-xs">
-            <thead>
-              <tr>
-                <th scope="col" className="w-24 text-left font-medium text-[#6b746e]">
-                  <span className="sr-only">Staff</span>
-                </th>
-                {days.map((d) => (
-                  <th key={d} scope="col" className="pb-1 font-medium text-[#6b746e]">
-                    {d}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {team.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row" className="text-left font-normal">
-                    <span className="block text-[13px] font-semibold text-[#1b2620]">{p.name}</span>
-                    <span className="block text-[11px] text-[#6b746e]">{p.role}</span>
-                  </th>
-                  {p.week.map((c, i) => (
-                    <td key={i} className={`rounded-lg py-2.5 font-medium ${cellStyle[c.kind ?? "mid"]}`}>
-                      {c.t}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="absolute -bottom-2 right-2 w-64 sm:-bottom-28 rounded-2xl bg-[#1b2620] p-4 text-white shadow-xl sm:-right-6">
-        <p className="text-[11px] uppercase tracking-wider text-white/60">Swap request</p>
-        <p className="mt-1 text-sm">
-          <strong>Tom</strong> can&apos;t do Saturday 7–3. <strong>Priya</strong> offered to take it.
-        </p>
-        <div className="mt-3 flex gap-2">
-          <span className="rounded-lg bg-[#f6d58e] px-3 py-1.5 text-xs font-semibold text-[#1b2620]">Approve</span>
-          <span className="rounded-lg bg-white/10 px-3 py-1.5 text-xs">Not yet</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Logo() {
   return (
@@ -371,6 +249,7 @@ export default function RotaPage() {
               </ul>
             </div>
           </div>
+          <PriceCalc />
         </section>
 
         {/* faq */}
