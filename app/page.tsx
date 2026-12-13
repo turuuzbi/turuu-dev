@@ -1,6 +1,7 @@
 import Image from "next/image";
 import UbClock from "./UbClock";
 import DemoCarousel from "./DemoCarousel";
+import BeforeAfter from "./BeforeAfter";
 
 const demos = [
   {
@@ -173,9 +174,17 @@ export default function Home() {
 
           {/* Manga Yume */}
           <article className="mt-12 grid gap-8 lg:grid-cols-[1fr_300px]">
-            <Shot
-              src="/work/manga-yume.jpg"
-              alt="Manga Yume home page with a manga banner and Christmas decorations"
+            <BeforeAfter
+              before={{
+                src: "/work/manga-yume-may.jpg",
+                alt: "Manga Yume home page in May 2026: a plain text hero with comic speed lines, thick black borders and mixed English and Mongolian labels",
+                label: "May 2026",
+              }}
+              after={{
+                src: "/work/manga-yume-now.jpg",
+                alt: "Manga Yume home page today: a full-width banner from the series art, with Christmas decorations",
+                label: "Today",
+              }}
               domain="yumemanga.mn"
               href="https://yumemanga.mn"
             />
@@ -191,6 +200,12 @@ export default function Home() {
               <p className="mt-4 leading-relaxed text-ink/80">
                 Over <strong className="font-semibold text-ink">1,700 readers</strong> have signed
                 up. Right now it&apos;s dressed up for Christmas.
+              </p>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                Drag the line to see the home page from May next to today&apos;s. The May one is the
+                old code from the repo, run again with today&apos;s series. Since then the
+                series art leads instead of plain text, most of the English labels are gone, and the
+                site changes its look with the seasons.
               </p>
               <p className="mt-5 font-mono text-xs text-muted">
                 Next.js, Postgres + Prisma, Clerk, Cloudflare R2
