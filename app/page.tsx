@@ -328,9 +328,35 @@ export default function Home() {
             </div>
           </article>
 
+          {/* Chronos */}
+          <article className="mt-24 grid gap-8 lg:grid-cols-[1fr_300px]">
+            <Shot
+              src="/work/chronos.jpg"
+              alt="Chronos demo: a day schedule for a physio clinic with three therapists and one booking open"
+              domain="turuu-dev.vercel.app/demos/chronos"
+              href="/demos/chronos"
+            />
+            <div>
+              <Label n="07">Dashboard demo</Label>
+              <h3 className="mt-3 font-serif text-3xl">Chronos</h3>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                Chronos was the booking app I led at Pinecone. This is the admin side, rebuilt in
+                English for a made-up physio clinic in Leeds, with a demo login and two months of
+                fake bookings.
+              </p>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                It all works. Check someone in, mark a no-show, book a new patient into a free
+                slot, then find them in Patients and Reports. It saves in your browser, so you
+                can&apos;t break anything for the next person.
+              </p>
+              <a className="u-link mt-4 inline-block" href="/demos/chronos">
+                Open Chronos
+              </a>
+            </div>
+          </article>
+
           <p className="mt-14 text-ink/80">
-            Also: Chronos, an appointment booking app (the other Pinecone project I led), and a
-            point-of-sale app for shop owners that I&apos;m working on now. Everything else is on{" "}
+            Also: a point-of-sale app for shop owners that I&apos;m working on now. Everything else is on{" "}
             <a className="u-link" href={GITHUB} target="_blank" rel="noreferrer">
               my GitHub
             </a>

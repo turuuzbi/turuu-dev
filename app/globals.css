@@ -3,7 +3,7 @@
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --color-paper: #f3efe6;
   --color-paper-2: #ebe5d8;
   --color-ink: #1d1b17;
