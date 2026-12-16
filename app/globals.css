@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fbfaf7; color: #1c1b19; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--accent, #1c1b19); outline-offset: 3px; border-radius: 6px; }
