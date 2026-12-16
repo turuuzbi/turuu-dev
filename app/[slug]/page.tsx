@@ -69,7 +69,8 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
 
       <main id="top">
         {/* Hero */}
-        <section className="mx-auto max-w-5xl px-5 pb-16 pt-8 md:pt-16">
+        <section className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.4fr_1fr] md:pt-16">
+          <div>
           <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: b.accent }}>
             {b.kind} · Stoke-on-Trent
           </p>
@@ -94,13 +95,34 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
               Speaks <strong className="text-stone-900">{b.languages.join(", ")}</strong>
             </p>
           )}
+          </div>
+          <aside className="rounded-3xl p-6 md:p-8" style={{ background: b.accentSoft }} aria-label="At a glance">
+            <p className="text-sm font-semibold uppercase tracking-widest" style={{ color: b.accent }}>At a glance</p>
+            <dl className="mt-5 space-y-5">
+              <div>
+                <dt className="text-sm text-stone-600">Covers</dt>
+                <dd className="mt-1 text-lg font-semibold">
+                  {b.areas.slice(0, 3).join(", ")}
+                  {b.areas.length > 3 ? ` and ${b.areas.length - 3} more` : ""}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-stone-600">Help with</dt>
+                <dd className="mt-1 text-lg font-semibold">{b.services.slice(0, 3).map((s) => s.title).join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-stone-600">Background</dt>
+                <dd className="mt-1 text-lg font-semibold">{b.trust[0]}</dd>
+              </div>
+            </dl>
+          </aside>
         </section>
 
         {/* Services */}
         <section id="services" className="py-16" style={{ background: b.accentSoft }}>
           <div className="mx-auto max-w-5xl px-5">
             <h2 className="text-3xl font-semibold tracking-tight">How {b.firstName} can help</h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${b.services.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
               {b.services.map((s) => (
                 <article key={s.title} className="rounded-2xl bg-white p-6 shadow-sm">
                   <div style={{ color: b.accent }}>
@@ -117,7 +139,7 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
         {/* Trust + about */}
         <section className="mx-auto grid max-w-5xl gap-10 px-5 py-16 md:grid-cols-2">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Why people choose {b.firstName}</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Good to know</h2>
             <ul className="mt-6 space-y-3">
               {b.trust.map((t) => (
                 <li key={t} className="flex gap-3 text-lg">
